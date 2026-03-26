@@ -1,0 +1,85 @@
+# Deprecated version used for original version of the code
+# nepochs: 500
+# top_checkpoints_n: 10
+# checkpoint_loss_metric: 'val'
+# write_freq: 100
+# test_freq: 10
+# prev_epochs: 0
+# splits: []
+# train_size: 0.8
+# val_size: 0.1
+# test_size: 0.1
+# optimizer: 'Adam'
+# optimizer_args:
+#   lr: 0.00001
+#   betas: [0.9, 0.98]
+#   eps: 1.0e-09
+#   weight_decay: 1.0e-05
+# lr_scheduler: null
+# interval: step
+# lr_schedule_monitor: "val/CELoss" #Only if doing ReduceLROnPlateau or similar
+# dloader_args:
+#   batch_size: 32
+# loss_fn: "CrossEntropyLoss"
+# loss_fn_args: 
+#   ignore_index: null
+# restart_ckpt: null
+# strategy: 'ddp'
+
+
+# Updated version that is integrated with pytorch lightning for all training
+restart_ckpt: null
+write_freq: 100 
+test_freq: 10
+prev_epochs: 0
+splits: []
+train_size: 0.8
+val_size: 0.1
+test_size: 0.1
+lightning_model_args:
+  optimizer: 'Adam'
+  optimizer_args:
+    lr: 0.00001
+    betas: [0.9, 0.98]
+    eps: 1.0e-09
+    weight_decay: 1.0e-05
+  lr_scheduler: null
+  lr_scheduler_args: null
+  lr_schedule_monitor: "validation/loss" #Only if doing ReduceLROnPlateau or similar
+  interval: step #For the learning rate scheduler
+  sync_dist: True
+  on_step: False
+  callbacks_to_include: ['lr_monitor', 'best_checkpoint', 'restart_checkpoint']
+  lr_monitor_args:
+    logging_interval: 'step'
+  best_checkpoint_args:
+    filename: 'best_checkpoint'
+    monitor: 'validation/loss'
+    mode: 'min'
+    save_top_k: 1
+  restart_checkpoint_args:
+    filename: 'RESTART_checkpoint'
+    every_n_epochs: 1
+    save_top_k: 1
+  top_n_checkpoint_args:
+    filename: "model_{epoch:02d}"
+    monitor: 'validation/loss'
+    mode: 'min'
+    every_n_epochs: 1
+    save_top_k: 10
+trainer_args:
+  accelerator: "cuda"
+  devices: 4
+  strategy: "auto"
+  max_steps: -1
+  max_epochs: 500
+  precision: 16-mixed
+  inference_mode: False
+  enable_progress_bar: False
+  gradient_clip_val: 1.0 #Maximum gradient magnitude
+  gradient_clip_algorithm: norm #Default in PyTorch Lightning 
+dloader_args:
+  batch_size: 32
+loss_fn: "WrappedCrossEntropyLoss"
+loss_fn_args: 
+  ignore_index: null

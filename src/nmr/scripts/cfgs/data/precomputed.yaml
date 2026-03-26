@@ -1,0 +1,8 @@
+dataset_type: PrecomputedDataset
+input_data: null
+target_data: null
+data_in_memory: false
+data_mode: single #single or sharded (for large datasets)
+check_keys_to_ignore: ['max_src_len', 'max_tgt_len'] #Keys to ignore in metadata consistency check
+collate_fn: null
+collate_data: False

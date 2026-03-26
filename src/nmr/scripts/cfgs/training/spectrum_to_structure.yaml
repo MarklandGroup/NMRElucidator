@@ -1,0 +1,90 @@
+# Deprecated version used for original version of the code
+# nepochs: 1500
+# top_checkpoints_n: 10
+# checkpoint_loss_metric: 'val_loss_0'
+# write_freq: 100
+# test_freq: 10
+# prev_epochs: 0
+# splits: 
+#   - '/data2/scratch/frankhu/NMRExps/MNOVA_recomputed_spectra_batched/recomputed_data/no_stereochem_version_V2/no_stereochem_147k_split_indices.p'
+# train_size: 0.8
+# val_size: 0.1
+# test_size: 0.1
+# optimizer: 'Adam'
+# optimizer_args:
+#   lr: 0.00001
+# lr_scheduler: null
+# interval: step
+# lr_schedule_monitor: "val/CELoss" #Only if doing ReduceLROnPlateau or similar
+# dloader_args:
+#   batch_size: 64
+# loss_fn: "WrappedMultitaskLoss"
+# loss_fn_args: 
+#   substructure_weight: 1.0
+#   structure_weight: 1.0
+#   structure_loss: "WrappedCrossEntropyLoss"
+#   structure_loss_args:
+#     ignore_index: null
+#   substructure_loss: "WrappedBCELoss"
+#   substructure_loss_args:
+#     variant: BCEWithLogitsLoss
+# restart_ckpt: null
+# strategy: 'ddp'
+
+#Updated version 
+restart_ckpt: null
+write_freq: 100
+test_freq: 10
+prev_epochs: 0
+splits: []
+train_size: 0.8
+val_size: 0.1
+test_size: 0.1
+lightning_model_args:
+  optimizer: 'Adam'
+  optimizer_args:
+    lr: 0.00001
+  lr_scheduler: null
+  lr_scheduler_args: null
+  lr_schedule_monitor: "validation/loss" #Only if doing ReduceLROnPlateau or similar
+  interval: step #For the learning rate scheduler
+  sync_dist: True
+  on_step: False
+  callbacks_to_include: ['lr_monitor', 'best_checkpoint', 'restart_checkpoint']
+  lr_monitor_args:
+    logging_interval: 'step'
+  best_checkpoint_args:
+    filename: 'best_checkpoint'
+    monitor: 'validation/loss'
+    mode: 'min'
+    save_top_k: 1
+  restart_checkpoint_args:
+    filename: 'RESTART_checkpoint'
+    every_n_epochs: 1
+    save_top_k: 1
+  top_n_checkpoint_args:
+    filename: "model_{epoch:02d}"
+    monitor: 'validation/loss'
+    mode: 'min'
+    every_n_epochs: 1
+    save_top_k: 10
+trainer_args:
+  accelerator: "cuda"
+  devices: 4
+  strategy: "auto"
+  max_steps: -1
+  max_epochs: 500
+  precision: 16-mixed
+  inference_mode: False
+loss_fn: "WrappedMultitaskLoss"
+loss_fn_args: 
+  substructure_weight: 1.0
+  structure_weight: 1.0
+  structure_loss: "WrappedCrossEntropyLoss"
+  structure_loss_args:
+    ignore_index: null
+  substructure_loss: "WrappedBCELoss"
+  substructure_loss_args:
+    variant: BCEWithLogitsLoss
+dloader_args:
+  batch_size: 64

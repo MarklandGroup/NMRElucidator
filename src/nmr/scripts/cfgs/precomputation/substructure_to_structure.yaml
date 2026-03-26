@@ -1,0 +1,16 @@
+smiles_path: null
+spectra_path: null
+substructure_labels_path: null
+tokenizer: null
+canonicalize: true
+input_generator: "SubstructureRepresentationOneIndexed"
+input_generator_addn_args: {}
+input_generator_valid_entries: [false, false, true] #spectra, smiles, substructures
+target_generator: "SMILESRepresentationTokenized"
+target_generator_addn_args: {}
+target_generator_valid_entries: [false, true, false] #spectra, smiles, substructures
+alphabet: "metadatas/alphabet.npy"
+eps: 0.005
+num_processes: 16
+input_filename: null #For saving
+target_filename: null #For saving

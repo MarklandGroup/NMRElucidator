@@ -1,0 +1,15 @@
+defaults:
+  - data: spectrum_to_structure
+  - model: multitask
+  - inference: spectrum_to_struct_struct
+  - _self_
+
+global_args:
+  ngpus: 1
+  dtype: float32
+  savedir: checkpoints
+  seed_args:
+    seed: 42
+    workers: True
+local_rank: 0 #Specific argument for splitting inference in non-overlapping chunks across multiple GPUs
+n_procs: 1

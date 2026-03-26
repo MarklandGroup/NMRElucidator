@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nmr"
+version = "0.0.1"
+authors = [
+  { name="Frank Hu", email="frankhu@stanford.edu" },
+]
+description = "NMR structure elucidation"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "h5py>=3.11.0",
+    "hydra-core>=1.3.2",
+    "rdkit>=2024.9.4",
+    "scikit-learn>=1.3.2",
+]
+
+[tool.hatch.build.targets.sdist]
+include=[
+  "/src"
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.2",
+]
+
+
+[project.urls]
+Homepage = "https://github.com/FranklinHu1/NMR2StructDev"
+
+[project.scripts]
+nmr_train = "nmr.scripts.run_nmr_training:main"
+nmr_train_lightning = "nmr.scripts.train_lightning:main"
+nmr_infer = "nmr.scripts.run_nmr_inference:main"
+nmr_analyze = "nmr.scripts.run_nmr_analysis:main"
+nmr_modify_config_auto_restart = "nmr.scripts.modify_config_auto_restart:main"
+nmr_available_models = "nmr.models:get_all_models"
+nmr_input_formats = "nmr.data:get_input_generators"
+nmr_target_formats = "nmr.data:get_target_generators"
+nmr_network_components = "nmr.networks:get_component_report"
+nmr_precompute = "nmr.scripts.precompute_data:main"

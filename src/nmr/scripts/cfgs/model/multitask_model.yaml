@@ -1,0 +1,58 @@
+model_type: "MultiTaskModel"
+load_model: null
+model_args:
+  src_embed: ConvolutionalEmbedding
+  src_embed_options:
+    d_model: 128
+    n_hnmr_features: 28000
+    n_cnmr_features: 80
+    use_hnmr: True
+    use_cnmr: True
+    h_dropout_rate: 0.0
+    c_dropout_rate: 0.0
+  forward_fxn: src_fwd_fxn_conv_embedding
+  substructure_model: "EncoderModel"
+  substructure_model_args:
+    d_model: 128
+    d_out: 957
+    dim_feedforward: 1024
+    nhead: 4
+    num_layers: 4
+    output_head: SingleLinearLogits
+    output_head_opts:
+      d_model: 128
+      d_out: 957
+    pooler: SeqPool
+    pooler_opts:
+      d_model: 128
+    source_size: null
+    src_embed: null
+    src_embed_options: {}
+    src_forward_function: src_fwd_fxn_packed_tensor
+    src_pad_token: null
+  structure_model: "TransformerModel"
+  structure_model_args: 
+    transformer_variant: regular_transformer
+    src_embed: null
+    src_embed_options: {}
+    tgt_embed: "nn.embed"
+    tgt_embed_options: {}
+    out_head: "target_linear"
+    out_head_options: {}
+    mem_out_head: null
+    mem_out_head_options: {}
+    src_forward_function: "src_fwd_fxn_packed_tensor"
+    tgt_forward_function: "tgt_fwd_fxn_basic"
+    source_size: null
+    target_size: null
+    d_model: 128
+    dim_feedforward: 1024
+    src_pad_token: null
+    tgt_pad_token: null
+    bias: true
+    expose_memory: False
+  substructure_model_ckpt: null
+  structure_model_ckpt: init_ckpt/model_epoch=308_loss=0.02728726.pt
+  embedding_mapping: null
+  pretrained_embedding_tensor: null
+  target_embedding_key: null
