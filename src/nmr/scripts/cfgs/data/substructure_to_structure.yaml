@@ -1,0 +1,13 @@
+dataset_type: NMRDataset
+collate_fn: null
+spectra_file: []
+label_file: []
+smiles_file: []
+dataset_args:
+  input_generator: "SubstructureRepresentationOneIndexed"
+  input_generator_addn_args: {}
+  target_generator: "SMILESRepresentationTokenized"
+  target_generator_addn_args: {}
+  alphabet: null
+  front_load_data_processing: true
+  eps: 0.005

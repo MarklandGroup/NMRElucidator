@@ -1,0 +1,5 @@
+analysis_type: "SMILES"
+n_procs: 16
+pattern: "predictions_dataset_0_[0-9]+.h5"
+f_addn_args: 
+  substructures: "/home/frankhu/NMRNewExps/h5data/substructures_957.pkl"

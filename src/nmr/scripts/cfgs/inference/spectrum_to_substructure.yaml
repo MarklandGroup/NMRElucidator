@@ -1,0 +1,14 @@
+model_selection: lowest
+splits: []
+train_size: 0.8
+val_size: 0.1
+test_size: 0.1
+dloader_args:
+  shuffle: false
+  batch_size: 1024
+sets_to_run: ['test']
+run_inference_args: 
+  pred_gen_fn: 'infer_multitask_model_substructures'
+  pred_gen_opts:
+    track_gradients: true
+  write_freq: 100

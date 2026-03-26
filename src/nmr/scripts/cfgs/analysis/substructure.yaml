@@ -1,0 +1,2 @@
+analysis_type: "substructure"
+pattern: "predictions_dataset_0_[0-9]+.h5"

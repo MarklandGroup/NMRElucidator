@@ -1,0 +1,22 @@
+model_selection: "lowest"
+splits: 
+  - '/home/frankhu/NMRNewExps/h5data/3M_dataset/no_stereochem_version_V2/no_stereochem_3M_split_indices.p'
+train_size: 0.8
+val_size: 0.1
+test_size: 0.1
+dloader_args:
+  shuffle: false
+  batch_size: 4096
+sets_to_run: ['test']
+run_inference_args: 
+  pred_gen_fn: 'infer_transformer_model'
+  pred_gen_opts:
+    num_pred_per_tgt: 15
+    sample_val: 5
+    tgt_start_token: null
+    tgt_stop_token: null
+    track_gradients: true
+    alphabet: checkpoints/alphabet.npy
+    decode: true
+    infer_fwd_fxn: generic
+  write_freq: 100

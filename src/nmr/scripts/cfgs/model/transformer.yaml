@@ -1,0 +1,22 @@
+model_type: "TransformerModel"
+load_model: null
+model_args:
+  transformer_variant: regular_transformer
+  src_embed: "nn.embed"
+  src_embed_options: {}
+  tgt_embed: "nn.embed"
+  tgt_embed_options: {}
+  out_head: "target_linear"
+  out_head_options: {}
+  mem_out_head: null
+  mem_out_head_options: {}
+  src_forward_function: "src_fwd_fxn_basic"
+  tgt_forward_function: "tgt_fwd_fxn_basic"
+  source_size: null
+  target_size: null
+  d_model: 128
+  dim_feedforward: 1024
+  src_pad_token: null
+  tgt_pad_token: null
+  bias: true
+  expose_memory: False
