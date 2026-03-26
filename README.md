@@ -20,6 +20,8 @@ Make sure you have [uv](https://docs.astral.sh/uv/getting-started/installation/)
 >>> uv pip install torch==2.4.0 #Fix the versioning here
 >>> uv pip install torchvision==0.19.0
 >>> uv pip install loguru
+>>> uv pip install einops
+>>> uv pip install pandas
 >>> uv pip install pre-commit
 >>> pre-commit install
 >>> uv add --dev ruff
